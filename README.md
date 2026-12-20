@@ -13,9 +13,6 @@ Vishnu+ is an unofficial, local-only attendance dashboard for signed-in students
 - Popup summary and full-page portal overlay
 - Local Settings, subject colors, demo mode, and capture export
 
-## Screenshots
-
-Screenshots are intentionally not included in source control. Add local screenshots to `screenshots/` before publishing a release.
 
 ## Privacy
 
@@ -60,7 +57,7 @@ If the export is missing, the test is skipped cleanly.
 ## Project structure
 
 ```text
-VishnuPortal/
+VishnuPlus/
 ├── manifest.json
 ├── popup.html / popup.css / popup.js
 ├── background.js
