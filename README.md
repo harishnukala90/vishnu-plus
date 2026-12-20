@@ -20,7 +20,7 @@ Vishnu+ is an unofficial, local-only attendance dashboard for signed-in students
 
 ## Screenshots
 
-> Screenshots are captured in Demo mode (**Settings > Advanced**) so no real student data appears.
+> Screenshots are captured in Testing (**Settings > Advanced**).
 
 ![Dashboard (light theme)](docs/screenshots/dashboard-light.png)
 ![Timetable (light theme)](docs/screenshots/timetable-light.png)
