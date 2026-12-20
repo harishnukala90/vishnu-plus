@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6fb">
+    <title>Vishnu+ Attendance</title>
+    <link rel="icon" href="assets/icons/icon-32.png" type="image/png">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body class="data-loading">
+    <div class="startup-state" role="status">Loading your attendance…</div>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Vishnu+ dashboard" data-view="dashboard">
+          <img class="brand-mark theme-logo" data-theme-logo alt="" width="40" height="40" src="assets/icons/logo-light.svg">
+          <span class="brand-name">Vishnu<span>+</span></span>
+        </a>
+        <nav class="navigation">
+          <button class="nav-item active" data-view="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></button>
+          <button class="nav-item" data-view="periods"><span class="nav-icon" aria-hidden="true">◷</span><span>Period attendance</span></button>
+          <button class="nav-item" data-view="timetable"><span class="nav-icon" aria-hidden="true">▦</span><span>Timetable</span></button>
+          <button class="nav-item" data-view="subjects"><span class="nav-icon" aria-hidden="true">▤</span><span>Subjects</span></button>
+          <button class="nav-item" data-view="analytics"><span class="nav-icon" aria-hidden="true">⌁</span><span>Analytics</span></button>
+          <button class="nav-item" data-view="holidays"><span class="nav-icon" aria-hidden="true">✦</span><span>Holidays</span></button>
+          <button class="nav-item" data-view="calculator"><span class="nav-icon" aria-hidden="true">±</span><span>Calculator</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <button class="nav-item settings-link" data-view="settings"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+        <div class="sidebar-profile">
+          <div class="avatar avatar-small" id="student-initials">S</div>
+          <div><strong id="student-name">Student</strong><small id="student-meta">Portal sign-in needed</small></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand"><img class="brand-mark theme-logo" data-theme-logo alt="" width="38" height="38" src="assets/icons/logo-light.svg"><strong>Vishnu<span>+</span></strong></div>
+          <div class="topbar-title" id="page-title">Dashboard</div>
+          <div class="topbar-actions">
+            <button class="button button-outline refresh-portal" id="refresh-portal" title="Refresh dashboard data from an open signed-in student portal tab"><span>↻</span><span class="refresh-label">Refresh from portal</span></button>
+            <span class="portal-refresh-status" id="portal-refresh-status" role="status" aria-live="polite"></span>
+            <span class="source-updated" id="source-updated"></span>
+            <button class="icon-button theme-toggle" aria-label="Switch theme" title="Switch theme">☾</button>
+            <button class="avatar avatar-top" id="student-avatar" data-view="settings" aria-label="Open settings">S</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="portal-empty-state card" id="portal-empty-state" aria-labelledby="portal-empty-title" hidden>
+            <img class="empty-state-mark theme-logo" data-theme-logo alt="Vishnu+" width="64" height="64" src="assets/icons/logo-light.svg">
+            <p class="eyebrow">YOUR PRIVATE ATTENDANCE SPACE</p>
+            <h1 id="portal-empty-title">Open the portal and sign in</h1>
+            <p>Vishnu+ will show your attendance after the student portal loads it. No sample records are displayed.</p>
+            <a class="button button-primary" href="https://www.vishnupeople.in/student" target="_blank" rel="noopener">Open student portal <span aria-hidden="true">→</span></a>
+          </section>
+
+          <section class="view-section active" id="view-dashboard" aria-labelledby="welcome-title">
+            <div class="dashboard-holiday-banner" id="dashboard-holiday-banner" role="status" hidden></div>
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow" id="dashboard-eyebrow">ATTENDANCE OVERVIEW</p>
+                <h1 id="welcome-title">Welcome, <span id="welcome-name">Student</span> <span class="wave">✦</span></h1>
+                <p class="subheading">Here's how your attendance is looking this semester.</p>
+              </div>
+              <button class="button button-outline" data-view="timetable"><span>▦</span> View timetable</button>
+            </div>
+
+            <div class="stats-grid" id="overview-stats"></div>
+
+            <div class="dashboard-grid">
+              <article class="card attendance-overview">
+                <div class="card-heading">
+                  <div><p class="eyebrow">YOUR ATTENDANCE</p><h2>Semester overview</h2></div>
+                  <button class="text-button" data-view="analytics">Full analytics <span>→</span></button>
+                </div>
+                <div class="overview-chart-wrap">
+                  <div class="ring-wrap">
+                    <div id="overview-chart" class="attendance-ring" role="img" aria-label="Attendance percentage chart"></div>
+                    <div class="ring-center"><strong id="overall-percent">—</strong><span>overall</span></div>
+                  </div>
+                  <div class="chart-details">
+                    <div class="legend-line"><span class="legend-dot present"></span><span>Present</span><strong id="present-classes">—</strong></div>
+                    <div class="legend-line"><span class="legend-dot absent"></span><span>Absent</span><strong id="absent-classes">—</strong></div>
+                    <div class="legend-line"><span class="legend-dot target"></span><span>Minimum target</span><strong id="minimum-target">75%</strong></div>
+                    <div class="divider"></div>
+                    <div class="status-note"><span class="status-icon">✓</span><span id="attendance-status">Loading attendance status</span></div>
+                  </div>
+                </div>
+                <div class="chart-caption"><span class="caption-dot"></span> Semester attendance <span class="caption-separator">·</span> <span id="attendance-source-caption">Updated from sample records</span></div>
+              </article>
+
+              <article class="card today-card">
+                <div class="card-heading">
+                  <div><p class="eyebrow" id="today-date">MONDAY, MAY 12</p><h2>Today's schedule</h2></div>
+                  <button class="round-arrow" aria-label="Open period attendance" data-view="periods">→</button>
+                </div>
+                <div class="today-list" id="today-schedule"></div>
+                <button class="button button-soft full-button" data-view="periods">View all periods <span>→</span></button>
+              </article>
+            </div>
+
+            <div class="section-heading">
+              <div><p class="eyebrow">KEEP AN EYE ON</p><h2>Subject attendance</h2></div>
+              <button class="text-button" data-view="subjects">All subjects <span>→</span></button>
+            </div>
+            <div class="subject-grid" id="dashboard-subjects"></div>
+
+            <div class="dashboard-bottom">
+              <article class="card insight-card">
+                <span class="insight-icon">✳</span>
+                <div><strong>A little consistency goes a long way</strong><p id="attendance-insight">Loading your attendance tip</p></div>
+                <button class="text-button" data-view="calculator">Try calculator <span>→</span></button>
+              </article>
+              <article class="card day-summary-card">
+                <div><p class="eyebrow">THIS SEMESTER</p><h2>Attendance summary</h2></div>
+                <div class="summary-metrics" id="day-summary"></div>
+              </article>
+              <article class="card next-holiday-card" id="next-holiday-card" hidden></article>
+            </div>
+          </section>
+
+          <section class="view-section" id="view-periods" aria-labelledby="periods-title">
+            <div class="page-heading-row">
+              <div><p class="eyebrow">CLASS BY CLASS</p><h1 id="periods-title">Period attendance</h1><p class="subheading">Review the attendance marked for each period.</p></div>
+              <div class="date-chip week-navigation" id="period-week-controls" hidden><button class="week-nav-button" id="period-week-prev" aria-label="Previous attendance week">←</button><strong id="period-week-label">Attendance history</strong><button class="week-nav-button" id="period-week-next" aria-label="Next attendance week">→</button></div>
+            </div>
+            <article class="card period-card">
+              <div class="day-picker">
+                <button class="icon-button" id="period-day-prev" aria-label="Previous day">←</button>
+                <div class="day-tabs" id="period-day-tabs"></div>
+                <button class="icon-button" id="period-day-next" aria-label="Next day">→</button>
+              </div>
+              <div class="period-summary" id="period-summary"></div>
+              <div class="period-list" id="period-list"></div>
+            </article>
+          </section>
+
+          <section class="view-section" id="view-timetable" aria-labelledby="timetable-title">
+            <div class="page-heading-row">
+              <div><p class="eyebrow">PLAN YOUR WEEK</p><h1 id="timetable-title">Timetable</h1><p class="subheading">Your weekly class plan at a glance.</p></div>
+              <div class="segmented-control" role="group" aria-label="Timetable view">
+                <button class="active" data-timetable-mode="week">Week</button><button data-timetable-mode="day">Day</button>
+              </div>
+            </div>
+            <article class="card timetable-card">
+              <div class="timetable-toolbar">
+                <div class="week-label"><strong id="timetable-week-label">Current week</strong><span id="timetable-scope">Semester</span></div>
+                <div class="toolbar-right"><div class="week-navigation-controls" id="timetable-week-controls"><button class="icon-button" id="timetable-week-prev" aria-label="Previous week">←</button><button class="icon-button" id="timetable-week-next" aria-label="Next week">→</button></div><div class="day-navigation-controls" id="timetable-day-controls"><button class="icon-button" id="timetable-day-prev" aria-label="Previous day">←</button><select id="timetable-day-select" aria-label="Select day"></select><button class="icon-button" id="timetable-day-next" aria-label="Next day">→</button></div></div>
+              </div>
+              <div id="timetable-content"></div>
+            </article>
+          </section>
+
+          <section class="view-section" id="view-subjects" aria-labelledby="subjects-title">
+            <div class="page-heading-row">
+              <div><p class="eyebrow">SUBJECT BREAKDOWN</p><h1 id="subjects-title">Your subjects</h1><p class="subheading">Understand where you stand in every class.</p></div>
+              <span class="date-chip">Target: <strong id="subject-target-chip">75%</strong></span>
+            </div>
+            <div class="subject-grid subject-grid-large" id="all-subjects"></div>
+          </section>
+
+          <section class="view-section" id="view-analytics" aria-labelledby="analytics-title">
+            <div class="page-heading-row">
+              <div><p class="eyebrow">THE BIGGER PICTURE</p><h1 id="analytics-title">Attendance analytics</h1><p class="subheading">A clearer view of your semester progress.</p></div>
+              <span class="date-chip" id="analytics-scope">Semester 4 · 2024–25</span>
+            </div>
+            <div class="analytics-stats stats-grid" id="analytics-stats"></div>
+            <div class="analytics-grid">
+              <article class="card analytics-chart-card"><div class="card-heading"><div><p class="eyebrow">SUBJECT COMPARISON</p><h2>Attendance by subject</h2></div><span class="chart-unit">%</span></div><div class="bar-chart-wrap"><div id="subjects-chart" class="subject-bar-chart" role="img" aria-label="Attendance percentages by subject"></div></div></article>
+              <article class="card analytics-insights"><div class="card-heading"><div><p class="eyebrow">QUICK INSIGHTS</p><h2>Your semester</h2></div></div><div class="insight-list" id="analytics-insights"></div></article>
+            </div>
+            <article class="card trend-card"><div class="card-heading"><div><p class="eyebrow">ATTENDANCE HEALTH</p><h2>Attendance trend and subject status</h2></div></div><div id="analytics-trend" class="analytics-trend"></div><div id="analytics-subject-status"></div></article>
+          </section>
+
+          <section class="view-section" id="view-holidays" aria-labelledby="holidays-title">
+            <div class="page-heading-row">
+              <div><p class="eyebrow">PLAN AHEAD</p><h1 id="holidays-title">Holidays</h1><p class="subheading">Upcoming dates and past campus holidays. <span id="holidays-semester-count"></span></p></div>
+            </div>
+            <div class="holidays-content" id="holidays-content"></div>
+          </section>
+
+          <section class="view-section" id="view-calculator" aria-labelledby="calculator-title">
+            <div class="page-heading-row">
+              <div><p class="eyebrow">PLAN WITH CONFIDENCE</p><h1 id="calculator-title">Attendance calculator</h1><p class="subheading">Explore how upcoming classes can change your attendance.</p></div>
+            </div>
+            <div class="calculator-grid">
+              <article class="card calculator-form-card">
+                <div class="card-heading"><div><p class="eyebrow">YOUR SCENARIO</p><h2>Run a calculation</h2></div><span class="calc-mark">±</span></div>
+                <label class="field-label" for="calc-subject">Subject</label><select class="form-control" id="calc-subject"></select>
+                <div class="form-row">
+                  <div><label class="field-label" for="calc-action">What happens next?</label><select class="form-control" id="calc-action"><option value="attend">Attend every class</option><option value="miss">Miss every class</option></select></div>
+                  <div><label class="field-label" for="calc-count">Number of classes</label><input class="form-control" id="calc-count" type="number" min="0" max="500" value="5"></div>
+                </div>
+                <button class="button button-primary full-button" id="calculate-scenario">Calculate impact <span>→</span></button>
+                <div class="result-panel" id="scenario-result" aria-live="polite"></div>
+              </article>
+              <article class="card calculator-tools-card">
+                <div class="card-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>Quick answers</h2></div></div>
+                <div class="quick-calc-block"><div class="quick-calc-title"><span class="quick-icon">↗</span><div><strong>Reach your target</strong><small>Consecutive classes to attend</small></div></div><label class="field-label" for="target-select">Target attendance</label><div class="quick-row"><select class="form-control" id="target-select"><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option></select><button class="button button-outline" id="calculate-needed">Calculate</button></div><div class="quick-result" id="needed-result" aria-live="polite">Choose a subject and target.</div></div>
+                <div class="quick-calc-block"><div class="quick-calc-title"><span class="quick-icon warm">⌁</span><div><strong>Safe classes to miss</strong><small>Without going below your target</small></div></div><label class="field-label" for="bunk-target">Minimum attendance</label><div class="quick-row"><select class="form-control" id="bunk-target"><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option></select><button class="button button-outline" id="calculate-bunks">Calculate</button></div><div class="quick-result" id="bunk-result" aria-live="polite">Choose a subject and target.</div></div>
+                <p class="formula-note">Calculations assume each future class has equal weight and is marked present or absent.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="view-section" id="view-settings" aria-labelledby="settings-title">
+            <div class="page-heading-row">
+              <div><p class="eyebrow">MAKE IT YOURS</p><h1 id="settings-title">Settings</h1><p class="subheading">Manage your dashboard preferences.</p></div>
+            </div>
+            <article class="card settings-card">
+              <div class="settings-section"><div><h2>Appearance</h2><p>Choose the look that feels right for you.</p></div><div class="theme-options"><button class="theme-option" data-theme-option="light"><span class="theme-preview light-preview">☀</span>Light</button><button class="theme-option" data-theme-option="dark"><span class="theme-preview dark-preview">☾</span>Dark</button></div></div>
+              <div class="settings-section"><div><h2>Attendance target</h2><p>Used for subject warnings and safe-bunk calculations.</p></div><select class="form-control settings-target" id="settings-target"><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option></select></div>
+              <div class="settings-section"><div><h2>Reduce effects</h2><p>Disable background blur and interface motion.</p></div><label class="switch-control"><input type="checkbox" id="settings-reduce-effects"><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Reduce effects</span></label></div>
+              <div class="settings-section"><div><h2>Demo mode</h2><p>Use bundled sample records only for testing. This is off in normal use.</p></div><label class="switch-control"><input type="checkbox" id="settings-demo-mode"><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Demo mode</span></label></div>
+              <div class="settings-section"><div><h2>Subject colors</h2><p>Optional paper-tint override by subject name.</p></div><div id="subject-color-overrides" class="subject-color-overrides"></div></div>
+              <div class="settings-section"><div><h2>Portal capture</h2><p>Runs on <code>www.vishnupeople.in/student*</code>. Chrome grants site access at the portal-origin level; captured data stays in Chrome local storage.</p></div><span class="capture-enabled"><i></i>Local only</span></div>
+              <div class="settings-footer"><span id="settings-feedback" role="status">Preferences and portal captures stay in this browser.</span><button class="button button-primary" id="save-settings">Save preferences</button></div>
+            </article>
+            <details class="advanced-settings card">
+              <summary>Advanced</summary>
+              <div class="advanced-settings-content">
+                <p>Captured portal responses stay in Chrome local storage. Exported files may contain personal attendance data; keep them private.</p>
+                <div class="advanced-export-row"><span id="capture-export-status" role="status" aria-live="polite">Capture runs silently on student pages.</span><button class="button button-outline" id="export-captured" disabled>Export captured data</button></div>
+                <div class="capture-confirm" id="clear-confirmation" role="group" aria-label="Confirm clearing captured responses" hidden>
+                  <span>Remove captured responses from this browser?</span>
+                  <button class="button button-outline" id="cancel-clear">Cancel</button>
+                  <button class="button button-primary" id="confirm-clear">Clear captures</button>
+                </div>
+                <button class="text-button clear-captured" id="clear-captured" type="button">Clear captured data</button>
+              </div>
+            </details>
+          </section>
+          <footer class="page-footer"><span>Vishnu+ <span class="caption-separator">·</span> Your attendance, at a glance.</span><span>Your data stays on this device.</span></footer>
+        </div>
+      </main>
+    </div>
+    <script src="modules/capture-safety.js"></script>
+    <script src="modules/portal-adapter.js"></script>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

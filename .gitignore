@@ -1,0 +1,13 @@
+node_modules/
+*.zip
+dist/
+.env*
+.env.*
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+*captured-data*.json
+tests/private-literals.local.json
+exports/

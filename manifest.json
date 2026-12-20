@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Vishnu+ Attendance",
+  "version": "1.0.0",
+  "description": "Private, read-only attendance dashboard for signed-in Vishnu People student portal users.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.vishnupeople.in/*"],
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Vishnu+",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.vishnupeople.in/student*"],
+      "js": ["modules/capture-safety.js", "modules/portal-adapter.js", "content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.vishnupeople.in/student*"],
+      "js": ["main-world.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html",
+        "popup.css",
+        "popup.js",
+        "modules/*.js",
+        "data/*.js",
+        "assets/icons/*",
+        "assets/fonts/*",
+        "dashboard/*"
+      ],
+      "matches": ["https://www.vishnupeople.in/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

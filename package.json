@@ -1,0 +1,15 @@
+{
+  "name": "vishnu-plus",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A private, read-only attendance dashboard for the Vishnu People student portal.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "icons": "node scripts/render-icons.mjs",
+    "package": "node scripts/package-extension.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
