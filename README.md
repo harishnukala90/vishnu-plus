@@ -1,4 +1,9 @@
+<img src="assets/icons/logo.svg" width="96" alt="Vishnu+ logo">
+
 # Vishnu+
+
+[![Latest release](https://img.shields.io/github/v/release/harishnukala90/vishnu-plus)](https://github.com/harishnukala90/vishnu-plus/releases)
+[![License: MIT](https://img.shields.io/github/license/harishnukala90/vishnu-plus)](LICENSE)
 
 Vishnu+ is an unofficial, local-only attendance dashboard for signed-in students of the Vishnu People portal. It adds a paper-themed dashboard without replacing or modifying the portal's own React interface.
 
@@ -10,9 +15,17 @@ Vishnu+ is an unofficial, local-only attendance dashboard for signed-in students
 - Subject analytics and attendance calculations
 - Holiday list, notes, and dashboard holiday state
 - Light and dark paper themes
-- Popup summary and full-page portal overlay
+- Full-page portal overlay with a one-click switch back to the original site
 - Local Settings, subject colors, demo mode, and capture export
 
+## Screenshots
+
+> Screenshots are captured in Demo mode (**Settings > Advanced**) so no real student data appears.
+
+![Dashboard (light theme)](docs/screenshots/dashboard-light.png)
+![Timetable (light theme)](docs/screenshots/timetable-light.png)
+![Holidays (light theme)](docs/screenshots/holidays-light.png)
+![Dashboard (dark theme)](docs/screenshots/dashboard-dark.png)
 
 ## Privacy
 
@@ -59,7 +72,7 @@ If the export is missing, the test is skipped cleanly.
 ```text
 VishnuPlus/
 ├── manifest.json
-├── popup.html / popup.css / popup.js
+├── popup.html / popup.css / popup.js (overlay app UI)
 ├── background.js
 ├── content.js
 ├── main-world.js
