@@ -25,13 +25,14 @@ Screenshots are intentionally not included in source control. Add local screensh
 - Nothing is sent to a developer server or third-party service.
 - Exported captures may contain personal portal data and should remain private.
 
-## Installation
+## Install
 
-1. Open `chrome://extensions`.
-2. Enable Developer mode.
-3. Choose Load unpacked and select this project folder.
-4. Sign in to `https://www.vishnupeople.in`.
-5. Open a `/student*` page. The Vishnu+ overlay opens when enabled.
+1. Download `vishnu-plus-1.0.0.zip` from [Releases](https://github.com/harishnukala90/vishnu-plus/releases).
+2. Unzip the archive to a folder on your computer.
+3. Open `chrome://extensions`.
+4. Enable **Developer mode**.
+5. Click **Load unpacked** and select the unzipped folder.
+6. Sign in to `https://www.vishnupeople.in` and open a `/student*` page. The Vishnu+ overlay opens when enabled.
 
 Reload the extension after updating icon or manifest files, then hard-refresh the portal tab.
 
